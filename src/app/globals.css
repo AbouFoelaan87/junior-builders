@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Colours ─────────────────────────────── */
+  --color-background: #0c0a40;
+  --color-surface: #0c0a40;
+  --color-surface-container-lowest: #06043b;
+  --color-surface-container-low: #151448;
+  --color-surface-container: #19194c;
+  --color-surface-container-high: #242457;
+  --color-surface-container-highest: #2f2f62;
+  --color-surface-variant: #2f2f62;
+  --color-surface-bright: #333467;
+
+  --color-primary: #ffedc3;
+  --color-primary-container: #ffcc00;
+  --color-primary-fixed: #ffe08b;
+  --color-primary-fixed-dim: #f1c100;
+  --color-on-primary: #3d2f00;
+  --color-on-primary-container: #6f5700;
+  --color-on-primary-fixed: #241a00;
+  --color-on-primary-fixed-variant: #584400;
+
+  --color-secondary: #bdf4ff;
+  --color-secondary-container: #00e3fd;
+  --color-secondary-fixed-dim: #00daf3;
+
+  --color-tertiary-container: #eac5ff;
+  --color-tertiary-fixed: #f3daff;
+  --color-on-tertiary-container: #8a00d5;
+  --color-on-tertiary-fixed: #2f004c;
+  --color-on-tertiary-fixed-variant: #6e00ab;
+
+  --color-on-surface: #e2dfff;
+  --color-on-surface-variant: #d2c5ab;
+  --color-on-background: #e2dfff;
+
+  --color-outline: #9a9078;
+  --color-outline-variant: #4e4632;
+
+  /* ── Fonts ───────────────────────────────── */
+  --font-headline: "Anybody", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+
+  /* ── Font sizes ──────────────────────────── */
+  --text-headline-xl: 48px;
+  --text-headline-xl-mobile: 36px;
+  --text-headline-lg: 32px;
+  --text-headline-md: 24px;
+  --text-body-lg: 18px;
+  --text-body-md: 16px;
+  --text-label-bold: 14px;
+
+  /* ── Border radius ───────────────────────── */
+  --radius: 1rem;
+  --radius-lg: 2rem;
+  --radius-xl: 3rem;
+  --radius-full: 9999px;
+
+  /* ── Spacing tokens ──────────────────────── */
+  --spacing-unit: 8px;
+  --spacing-gutter: 16px;
+  --spacing-margin-mobile: 20px;
+  --spacing-margin-desktop: 40px;
+  --spacing-container-max: 1200px;
+}
+
+/* Base */
+html {
+  color-scheme: dark;
+}
+
+/* Card hover lift */
+.card-hover {
+  transition: transform 200ms ease;
+}
+.card-hover:hover {
+  transform: translateY(-8px);
+}
+.card-hover:active {
+  transform: translateY(4px);
+}
+
+body {
+  background-color: #0c0a40;
+  color: #e2dfff;
+}

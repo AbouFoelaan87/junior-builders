@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cp -r junior-builders/src .)",
+      "Bash(cp -r junior-builders/public .)",
+      "Bash(npm install *)",
+      "Bash(npx prisma *)",
+      "Bash(mkdir -p src/app/chapter/\\\\[id\\\\])",
+      "Bash(mkdir -p src/app/auth/login)",
+      "Bash(mkdir -p src/app/auth/signup)",
+      "Bash(mkdir -p src/components/ui)",
+      "Bash(mkdir -p src/features/auth/components)",
+      "Bash(timeout 20 npm run dev)",
+      "Bash(npm run *)",
+      "Bash(npx tsc *)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(taskkill /PID 33052 /F)",
+      "PowerShell(Stop-Process -Id 33052 -Force)"
+    ]
+  }
+}
