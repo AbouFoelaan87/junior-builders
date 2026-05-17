@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import type { Chapter, ChapterStatus } from '../types';
 
@@ -65,7 +66,8 @@ function getStatusConfig(status: ChapterStatus): StatusConfig {
 }
 
 interface CardThumbnailProps {
-  emoji: string;
+  image: string;
+  imageAlt: string;
   gradient: string;
   showBadge: boolean;
   badgeLabel: string;
@@ -76,7 +78,7 @@ interface CardThumbnailProps {
   imageOverlayColor: string;
 }
 
-function CardThumbnail({ emoji, gradient, showBadge, badgeLabel, badgeBg, badgeText, badgeBorderColor, hasImageOverlay, imageOverlayColor }: CardThumbnailProps) {
+function CardThumbnail({ image, imageAlt, gradient, showBadge, badgeLabel, badgeBg, badgeText, badgeBorderColor, hasImageOverlay, imageOverlayColor }: CardThumbnailProps) {
   return (
     <div className="h-[160px] relative flex items-center justify-center" style={{ background: gradient }}>
       {showBadge && (
@@ -87,9 +89,7 @@ function CardThumbnail({ emoji, gradient, showBadge, badgeLabel, badgeBg, badgeT
           {badgeLabel}
         </span>
       )}
-      <span className="text-5xl select-none" style={{ filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.6))' }}>
-        {emoji}
-      </span>
+      <Image src={image} alt={imageAlt} fill className="object-cover" />
       {hasImageOverlay && (
         <div className="absolute inset-0" style={{ backgroundColor: imageOverlayColor }} />
       )}
@@ -141,7 +141,8 @@ export function ChapterCard({ chapter, missionNumber }: ChapterCardProps) {
         style={{ borderColor: config.cardBorderColor, boxShadow: config.cardBoxShadow }}
       >
         <CardThumbnail
-          emoji={chapter.emoji}
+          image={chapter.image}
+          imageAlt={chapter.title}
           gradient={chapter.thumbnailGradient}
           showBadge={config.showBadge}
           badgeLabel={config.badgeLabel}
