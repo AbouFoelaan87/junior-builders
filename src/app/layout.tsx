@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Anybody, Plus_Jakarta_Sans } from "next/font/google";
+import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 
 const anybody = Anybody({
@@ -44,6 +45,7 @@ export default function RootLayout({
         style={{ fontFamily: "var(--font-body)" }}
       >
         {children}
+        <Analytics />
       </body>
     </html>
   );
