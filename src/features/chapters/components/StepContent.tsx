@@ -5,7 +5,9 @@ import type { ParsedStep, AnalogyBlock } from '../types';
 type BodyChunk =
   | { type: 'paragraph'; text: string }
   | { type: 'code'; lang: string; lines: string[] }
-  | { type: 'table'; rows: string[][] };
+  | { type: 'table'; rows: string[][] }
+  | { type: 'ordered-list'; items: string[] }
+  | { type: 'unordered-list'; items: string[] };
 
 function renderInline(text: string): ReactNode[] {
   const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/);
@@ -37,6 +39,28 @@ function groupBodyLines(lines: string[]): BodyChunk[] {
       continue;
     }
 
+    if (/^\d+\.\s/.test(line)) {
+      const items: string[] = [];
+      while (i < lines.length && /^\d+\.\s/.test(lines[i])) {
+        items.push((lines[i] ?? '').replace(/^\d+\.\s/, '').trim());
+        i++;
+      }
+      chunks.push({ type: 'ordered-list', items });
+      if (i < lines.length && lines[i]?.trim() === '') i++;
+      continue;
+    }
+
+    if (/^[-*]\s/.test(line)) {
+      const items: string[] = [];
+      while (i < lines.length && /^[-*]\s/.test(lines[i] ?? '')) {
+        items.push((lines[i] ?? '').replace(/^[-*]\s/, '').trim());
+        i++;
+      }
+      chunks.push({ type: 'unordered-list', items });
+      if (i < lines.length && lines[i]?.trim() === '') i++;
+      continue;
+    }
+
     if (line.startsWith('|')) {
       const tableLines: string[] = [];
       while (i < lines.length && lines[i].startsWith('|')) { tableLines.push(lines[i]); i++; }
@@ -48,8 +72,15 @@ function groupBodyLines(lines: string[]): BodyChunk[] {
     }
 
     const paraLines: string[] = [];
-    while (i < lines.length && lines[i].trim() !== '' && !lines[i].startsWith('```') && !lines[i].startsWith('|')) {
-      paraLines.push(lines[i]); i++;
+    while (
+      i < lines.length &&
+      lines[i]?.trim() !== '' &&
+      !lines[i]?.startsWith('```') &&
+      !lines[i]?.startsWith('|') &&
+      !/^\d+\.\s/.test(lines[i] ?? '') &&
+      !/^[-*]\s/.test(lines[i] ?? '')
+    ) {
+      paraLines.push(lines[i] ?? ''); i++;
     }
     if (paraLines.length > 0) chunks.push({ type: 'paragraph', text: paraLines.join(' ') });
     if (i < lines.length && lines[i].trim() === '') i++;
@@ -64,14 +95,31 @@ function renderChunk(chunk: BodyChunk, index: number): ReactNode {
       return <p key={index} className="font-body text-[18px] text-on-surface-variant leading-[1.6] mb-5">{renderInline(chunk.text)}</p>;
     case 'code':
       return (
-        <pre key={index} className="bg-surface-container-lowest rounded-[16px] p-6 mb-6 overflow-x-auto border-2 border-surface-container-highest">
-          <code className="font-mono text-[14px] text-secondary leading-relaxed whitespace-pre">{chunk.lines.join('\n')}</code>
+        <pre key={index} className="bg-surface-container-lowest rounded-[16px] p-6 mb-6 border-2 border-surface-container-highest">
+          <code className="font-mono text-[14px] text-secondary leading-relaxed whitespace-pre-wrap break-words">{chunk.lines.join('\n')}</code>
         </pre>
       );
     case 'table':
       return <TableBlock key={index} rows={chunk.rows} />;
+    case 'ordered-list':
+      return (
+        <ol key={index} className="list-decimal list-outside ml-6 mb-5 space-y-2">
+          {chunk.items.map((item, i) => (
+            <li key={i} className="font-body text-[18px] text-on-surface-variant leading-[1.6] pl-1">{renderInline(item)}</li>
+          ))}
+        </ol>
+      );
+    case 'unordered-list':
+      return (
+        <ul key={index} className="list-disc list-outside ml-6 mb-5 space-y-2">
+          {chunk.items.map((item, i) => (
+            <li key={i} className="font-body text-[18px] text-on-surface-variant leading-[1.6] pl-1">{renderInline(item)}</li>
+          ))}
+        </ul>
+      );
     default: {
       const _exhaustive: never = chunk;
+      void _exhaustive;
       return null;
     }
   }
@@ -124,7 +172,7 @@ interface StepContentProps {
   levelNumber: string;
 }
 
-export function StepContent({ step, levelNumber }: StepContentProps) {
+export function StepContent({ step }: StepContentProps) {
   const chunks = groupBodyLines(step.bodyLines);
 
   return (

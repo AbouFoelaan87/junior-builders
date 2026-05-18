@@ -8,6 +8,7 @@ import { StepCounter } from './StepCounter';
 import { StepContent } from './StepContent';
 import { AssignmentSlide } from './AssignmentSlide';
 import { CongratsScreen } from './CongratsScreen';
+import { RankUpScreen } from './RankUpScreen';
 
 interface ReaderHeaderProps {
   progressPercent: number;
@@ -100,12 +101,23 @@ export function ChapterReaderClient({ chapter }: ChapterReaderClientProps) {
   const {
     currentStepIndex, currentStep, totalSteps, progressPercent,
     canGoBack, isLastStep, checkedItems, allItemsChecked,
-    isComplete, xpEarned,
+    isComplete, xpEarned, rankUpResult,
     goNext, goBack, toggleChecklistItem, completeChapter,
   } = useChapterReader(chapter);
 
   if (isComplete) {
-    return <CongratsScreen chapterTitle={chapter.title} xpEarned={xpEarned} />;
+    if (rankUpResult) {
+      return (
+        <RankUpScreen
+          newRank={rankUpResult.newRank}
+          previousRank={rankUpResult.previousRank}
+          xpEarned={xpEarned}
+          previousXP={rankUpResult.previousXP}
+          onContinue={() => router.push('/')}
+        />
+      );
+    }
+    return <CongratsScreen xpEarned={xpEarned} />;
   }
 
   const levelNumber = chapter.id.split('-')[0] ?? '0';

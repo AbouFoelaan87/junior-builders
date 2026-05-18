@@ -1,5 +1,6 @@
 'use client';
 
+import { useMemo } from 'react';
 import { useProgressStore } from '@/lib/progress.store';
 import { getCurrentLevel, computeXpProgress } from '@/features/chapters/services/xpCalculation';
 import { HeaderBar } from '@/shared/components/HeaderBar';
@@ -26,17 +27,16 @@ export function ChapterListClient({ missions }: ChapterListClientProps) {
   const level = getCurrentLevel(currentXP);
   const { xpInLevel, xpForLevel, percent } = computeXpProgress(currentXP, level);
 
-  let foundCurrent = false;
-  const chapters: Chapter[] = missions.map((m) => {
-    if (completedChapterIds.includes(m.id)) {
-      return { ...m, status: 'COMPLETED' };
-    }
-    if (!foundCurrent) {
-      foundCurrent = true;
-      return { ...m, status: 'CURRENT' };
-    }
-    return { ...m, status: 'AVAILABLE' };
-  });
+  const chapters = useMemo<Chapter[]>(() => {
+    const firstAvailableIndex = missions.findIndex(
+      (m) => !completedChapterIds.includes(m.id)
+    );
+    return missions.map((m, index) => {
+      if (completedChapterIds.includes(m.id)) return { ...m, status: 'COMPLETED' };
+      if (index === firstAvailableIndex) return { ...m, status: 'CURRENT' };
+      return { ...m, status: 'AVAILABLE' };
+    });
+  }, [missions, completedChapterIds]);
 
   return (
     <>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 
 interface HeaderBarProps {
   currentLevelName: string;
@@ -20,8 +20,20 @@ const ACTIVE_PART_ID = 'part-0';
 
 function LevelsNav() {
   const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    }
+    if (open) document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [open]);
+
   return (
-    <div className="relative shrink-0 hidden md:block">
+    <div ref={containerRef} className="relative shrink-0 hidden md:block">
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}

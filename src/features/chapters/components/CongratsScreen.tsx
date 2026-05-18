@@ -6,13 +6,12 @@ import { getCurrentLevel, computeXpProgress } from '@/features/chapters/services
 import { ProgressBar } from './ProgressBar';
 
 interface CongratsScreenProps {
-  chapterTitle: string;
   xpEarned: number;
 }
 
-export function CongratsScreen({ chapterTitle, xpEarned }: CongratsScreenProps) {
+export function CongratsScreen({ xpEarned }: CongratsScreenProps) {
   const router = useRouter();
-  const { currentXP, currentLevel: currentLevelIndex } = useProgressStore();
+  const { currentXP } = useProgressStore();
 
   const level = getCurrentLevel(currentXP);
   const { xpInLevel, xpForLevel, percent } = computeXpProgress(currentXP, level);

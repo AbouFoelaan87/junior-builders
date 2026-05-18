@@ -67,7 +67,10 @@ Never invent values. Never use colours or fonts not defined in that file.
 → Read `/docs/junior-builders-style-guide.md` first.
 Writing philosophy, step structure, analogy rules, and assignment format are there.
 
-### Checking decisions, roadmap, or XP/level structure
+### Checking the mission flow, build sequence, or XP/level structure
+→ Read `/docs/junior-builders-playbook.md`.
+
+### Checking open decisions, roadmap, or success criteria
 → Read `/docs/project-plan.md`.
 
 ---
@@ -265,7 +268,7 @@ chore: install and configure Husky
 | 2 | How AI Works | 1200 XP | AI Explorer |
 | 3 | Building with AI | 1400 XP | Pro Builder |
 
-XP is awarded only on full mission completion. Full detail in `/docs/project-plan.md`.
+XP is awarded only on full mission completion. Full detail in `/docs/junior-builders-playbook.md`.
 
 ---
 
@@ -290,6 +293,76 @@ Do not mark a task complete until every item below is checked:
 - [ ] New functions have at least one test
 - [ ] All interactive elements are keyboard-accessible and use semantic HTML
 - [ ] ESLint and TypeScript would pass
+- [ ] Verification section below completed in full
+
+---
+
+## XIII. VERIFICATION — Always Test What You Build
+
+**This is not optional.** Every task must be verified before it is considered done.
+Do not tell the user a task is complete without running these steps first.
+
+### Step 1 — Static checks (run after every change)
+
+```bash
+npm run type-check   # must pass with zero errors
+npm run lint         # must pass with zero errors
+```
+
+If either fails — fix the errors before moving on. Do not hand back broken code.
+
+### Step 2 — Build check (run before declaring any feature complete)
+
+```bash
+npm run build
+```
+
+A feature that works in dev but breaks the production build is not done.
+
+### Step 3 — Manual browser test (required for all UI work)
+
+Start the dev server if it is not already running:
+```bash
+npm run dev
+```
+
+Then open the browser and walk through the exact user flow that was changed.
+Do not test adjacent flows — test the specific thing that was built.
+
+**For mission-related work, always test all three screens in order:**
+1. Open a mission and click through steps
+2. Complete the assignment checklist and click CHAPTER COMPLETE
+3. Confirm the Congratulations screen (or RankUpScreen if applicable) appears correctly
+4. Click BACK TO MISSIONS and confirm the home page shows updated XP and rank
+
+**For XP / rank-up work specifically:**
+- Reset the Zustand store to 0 XP first (clear localStorage key `jb-progress` in browser devtools)
+- Complete missions in sequence and confirm the rank-up screen fires at the correct XP threshold
+- Confirm no rank-up fires when the threshold is not crossed
+
+### Step 4 — Unit tests (required when business logic is added or changed)
+
+```bash
+npm test                          # run all tests
+npm test -- --testPathPattern=xp  # run only tests matching a pattern
+```
+
+All tests must pass. If a test was already failing before your change — flag it to the user. Do not leave a failing test and call the task done.
+
+### Reporting back to the user
+
+When a task is complete, always end your message with a brief verification summary:
+
+```
+✅ type-check: passed
+✅ lint: passed
+✅ build: passed
+✅ browser tested: [describe what you clicked through and what you saw]
+✅ tests: [X tests passed, or "no new logic added"]
+```
+
+If any step could not be completed (e.g. dev server not running), say so explicitly.
+Never silently skip verification.
 
 ---
 
@@ -297,4 +370,4 @@ Do not mark a task complete until every item below is checked:
 
 A mission is complete when a 12-year-old reads it without an adult explaining anything.
 A component is complete when it matches the design system exactly — no approximations.
-Code is complete when every item on the checklist above is ticked.
+Code is complete when every item on the checklist above is ticked and the verification summary is posted.

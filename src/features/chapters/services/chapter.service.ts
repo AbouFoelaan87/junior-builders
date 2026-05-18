@@ -1,6 +1,6 @@
 import type { ParsedChapter, ParsedStep, AnalogyBlock, ChecklistItem, StepType } from '../types';
 
-const SLIDE_SPLIT_RE = /\n## 📍 Slide /;
+const SLIDE_SPLIT_RE = /\n## 📍 (?:Slide|Step) /;
 const SLIDE_HEADER_RE = /^(\d+) of \d+ — (.+)/;
 const ANALOGY_LINE_RE = /\*\*ANALOGY — ([^*]+)\*\*/;
 const IMAGE_LINE_RE = /^>\s*📸\s*\*\*\[IMAGE:\s*([^|\]]+)\|\s*([^\]]+)\]\*\*/;
@@ -8,7 +8,7 @@ const CHECKLIST_LINE_RE = /^- \[( |x)\] (.+)$/i;
 const CHAPTER_TITLE_RE = /^## Chapter [^—]+ — (.+)$/m;
 
 export function parseChapterMarkdown(id: string, markdown: string): ParsedChapter {
-  const sections = markdown.split(SLIDE_SPLIT_RE);
+  const sections = markdown.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split(SLIDE_SPLIT_RE);
   const title = extractChapterTitle(sections[0] ?? '');
   const stepSections = sections.slice(1);
   const steps = stepSections.map((s, i) => parseStepSection(s, i === stepSections.length - 1, id));

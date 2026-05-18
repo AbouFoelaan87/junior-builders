@@ -2,7 +2,7 @@
 
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { CHAPTER_XP, getCurrentLevel } from '@/features/chapters/services/xpCalculation';
+import { CHAPTER_XP, getLevelIndex } from '@/features/chapters/services/xpCalculation';
 
 interface ProgressState {
   currentXP: number;
@@ -22,9 +22,7 @@ export const useProgressStore = create<ProgressState>()(
       addXP: (amount) =>
         set((state) => {
           const newXP = state.currentXP + amount;
-          const level = getCurrentLevel(newXP);
-          const levelIndex = ['Apprentice Builder', 'Junior Builder', 'AI Explorer', 'Pro Builder'].indexOf(level.name);
-          return { currentXP: newXP, currentLevel: Math.max(0, levelIndex) };
+          return { currentXP: newXP, currentLevel: getLevelIndex(newXP) };
         }),
 
       completeChapter: (id) =>
